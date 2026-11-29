@@ -84,6 +84,8 @@ Most weather apps simply fetch an API and render a card—**SkyForge** engineers
 
 ---
 
+```
+
 ## 📱 Progressive Web App (PWA)
 
 SkyForge is fully installable as a standalone native app without browser chrome:
