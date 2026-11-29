@@ -23,13 +23,7 @@
 
 ## 🎬 Product Showcase
 
-<div align="center">
-  <video src="./SkyForge_video.mp4" controls width="100%" poster="./public/favicon.svg">
-    Your browser does not support the video tag.
-  </video>
-  <br />
-  <a href="./SkyForge_video.mp4"><b>Watch / Download SkyForge Video</b></a>
-</div>
+  https://github.com/user-attachments/assets/d65ba44a-203a-4fac-b947-31286462bba1
 
 ---
 
