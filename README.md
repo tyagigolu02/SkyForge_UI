@@ -23,12 +23,7 @@
 
 ## 🎬 Product Showcase
 
-<div align="center">
-  <!-- Tip: GitHub par README edit karte waqt SkyForge_video.mp4 ko drag-and-drop karne se GitHub auto-hosted asset URL generate kar deta hai -->
-  <video src="./SkyForge_video.mp4" controls width="100%" poster="./public/favicon.svg">
-    Your browser does not support the video tag.
-  </video>
-</div>
+  https://github.com/user-attachments/assets/d65ba44a-203a-4fac-b947-31286462bba1
 
 ---
 
@@ -83,6 +78,8 @@ Most weather apps simply fetch an API and render a card—**SkyForge** engineers
 
 
 ---
+
+```
 
 ## 📱 Progressive Web App (PWA)
 
