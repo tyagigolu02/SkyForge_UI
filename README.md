@@ -7,109 +7,77 @@
 
   [![Live Demo](https://img.shields.io/badge/LIVE_DEMO-SKYFORGE_UI-00f2fe?style=for-the-badge&logo=googlechrome&logoColor=030712)](https://tyagigolu02.github.io/SkyForge_UI/)
   [![PWA Ready](https://img.shields.io/badge/PWA-INSTALLABLE_APP-38bdf8?style=for-the-badge&logo=pwa&logoColor=030712)](#progressive-web-app-pwa)
+  [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](#tech-stack)
   [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](#tech-stack)
-  [![React](https://img.shields.io/badge/React-18_&_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=030712)](#tech-stack)
+  [![Redis](https://img.shields.io/badge/Upstash-Redis_Cache-DC382D?style=for-the-badge&logo=redis&logoColor=white)](#architecture--caching)
+  [![React](https://img.shields.io/badge/React-18_&_TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=030712)](#tech-stack)
   [![PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](#database--compute-optimization)
 
   <p align="center">
-    An enterprise-grade weather intelligence dashboard engineered with an <b>Abyssal Glass</b> UI, real-time atmospheric telemetry, interactive hourly analytics, and full Progressive Web App (PWA) support.
+    An enterprise-grade weather intelligence platform engineered with an <b>Abyssal Glass</b> UI, sub-millisecond Redis caching, dual OAuth/JWT security, bilingual support, and full Progressive Web App (PWA) installability.
   </p>
 
 </div>
 
 ---
 
+## 🎬 Product Showcase
+
+<div align="center">
+  <!-- Tip: GitHub par README edit karte waqt SkyForge_video.mp4 ko drag-and-drop karne se GitHub auto-hosted asset URL generate kar deta hai -->
+  <video src="./SkyForge_video.mp4" controls width="100%" poster="./public/favicon.svg">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+---
+
 ## 🚀 Overview
 
-**SkyForge** goes beyond standard temperature forecasts by delivering deep atmospheric telemetry, astronomical cycles, air quality diagnostics, and hazard alerts in a unified spatial interface. Built on a decoupled **Spring Boot + React/TypeScript** architecture, it is installable as a native desktop and mobile application directly from your browser.
+Most weather apps simply fetch an API and render a card—**SkyForge** engineers the entire production pipeline. Built on a decoupled **Java 21 / Spring Boot + React/TypeScript** architecture, it delivers deep spatial telemetry, 14-day forecasts, 7-day historical analytics, and air quality diagnostics while remaining installable as a native app across desktop and mobile devices.
 
 ---
 
 ## ✨ Key Capabilities
 
-* **🌐 Deep Atmospheric Telemetry:** Real-time tracking of Temperature, "Feels Like" thermal index, Barometric Pressure ($\text{hPa}$), Humidity, Visibility, Dew Point, and Cloud Cover.
-* **🌬️ Air Quality & UV Diagnostics:** Comprehensive AQI breakdown ($\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{CO}$, $\text{NO}_2$, $\text{O}_3$, $\text{SO}_2$) paired with UV radiation exposure indexing.
-* **📈 Multi-Day & Hourly Analytics:** Interactive 24-hour thermal/precipitation charts alongside extended multi-day forecasting and historical weather snapshots.
-* **🌔 Astronomical & Wind Vectors:** Live Moon Phase illumination telemetry, Sunrise/Sunset windows, Wind Speed/Gusts ($\text{km/h}$), and directional compass vectors.
-* **⚠️ Severe Weather & Hazard Alerts:** Automated meteorological warnings and localized environmental news dispatches.
-* **📱 Progressive Web App (PWA):** Offline service-worker caching, auto-updating builds, and native fullscreen installation on Android, iOS, Windows, and macOS.
+- **⚡ Sub-Millisecond Redis Caching:** Powered by **Upstash Redis**, slashing cold multi-second external meteorological API calls down to sub-millisecond cache hits.
+- **🌐 Deep Atmospheric Telemetry:** Real-time tracking of Temperature, "Feels Like" thermal index, Barometric Pressure ($\text{hPa}$), Humidity, Visibility, Dew Point, and Cloud Cover.
+- **🌬️ Air Quality & UV Diagnostics:** Comprehensive AQI telemetry ($\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{CO}$, $\text{NO}_2$, $\text{O}_3$, $\text{SO}_2$) paired with UV radiation indexing.
+- **📈 14-Day Forecast & 7-Day History:** Interactive hourly thermal/precipitation analytics alongside 14-day extended forecasting, 7-day historical weather snapshots, and live global city pins.
+- **🔐 Enterprise Security & Guest Rate-Limiting:** Stateless **JWT authentication** + **Google OAuth 2.0** over **TLS 1.3**, protected by a **3-search guest rate-limiter** with hardware fingerprint locking.
+- **🌍 Bilingual Experience (Hindi & English):** Seamless real-time switching between English and Hindi interfaces for wider accessibility.
+- **📱 Progressive Web App (PWA):** Offline service-worker caching, auto-updating builds, and native fullscreen installation on Android, iOS, Windows, and macOS.
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### **Frontend (`SkyForge_UI`)**
-* **Framework:** React 18 + TypeScript + Vite
-* **Styling:** Tailwind CSS (Custom *Abyssal Glass* dark theme)
-* **PWA Engine:** `vite-plugin-pwa` with Workbox Auto-Update Service Worker
-* **Hosting:** GitHub Pages (`/SkyForge_UI/`)
+- **Core:** React 18, TypeScript, Vite
+- **Styling & Motion:** Tailwind CSS (*Abyssal Glass* dark theme) & Framer Motion
+- **PWA Engine:** `vite-plugin-pwa` with Workbox Auto-Update Service Worker
+- **Hosting:** GitHub Pages (`/SkyForge_UI/`)
 
-### **Backend (`SkyForge_API`)**
-* **Framework:** Java 17+ / Spring Boot 3
-* **Data Integration:** WeatherAPI Real-Time, Forecast, History & Astronomy Pipelines
-* **Database:** Neon Serverless PostgreSQL with Spring Data JPA / Hibernate
-* **Connection Pooling:** Optimized HikariCP (`scale-to-zero` compatible)
+### **Backend (`skyForge-weather_api`)**
+- **Core:** Java 21, Spring Boot 3, Spring Security (JWT + OAuth 2.0)
+- **Data Pipelines:** Open-Meteo & AQI Meteorological Telemetry Engines
+- **Caching Layer:** Upstash Serverless Redis
+- **Database:** Neon Serverless PostgreSQL with Spring Data JPA / Hibernate
+- **Hosting:** Dockerized deployment on Render
 
 ---
 
 ## 🏗️ System Architecture
 
 ```text
-┌─────────────────────────┐         REST / JSON         ┌──────────────────────────┐
-│   SkyForge PWA Client   │ ◄─────────────────────────► │   Spring Boot Backend    │
-│  (React + Vite + SW)    │                             │  (WeatherService & DTOs) │
-└─────────────────────────┘                             └────────────┬─────────────┘
-                                                                     │
-                                            ┌────────────────────────┴────────────────────────┐
-                                            ▼                                                 ▼
-                             ┌──────────────────────────────┐                  ┌──────────────────────────────┐
-                             │       WeatherAPI Engine      │                  │   Neon Serverless Postgres   │
-                             │ (Live, Forecast, AQI, Astro) │                  │  (HikariCP Zero-Idle Pool)   │
-                             └──────────────────────────────┘                  └──────────────────────────────┘
-```
-
----
-
-## 📱 Progressive Web App (PWA)
-
-SkyForge is fully installable as a standalone native app without browser chrome:
-1. Open **[SkyForge Live](https://tyagigolu02.github.io/SkyForge_UI/)** in Google Chrome, Edge, or Safari.
-2. **Desktop:** Click the **Install SkyForge** icon in the right side of the URL address bar.
-3. **Mobile (Android/iOS):** Tap **Browser Menu (`⋮` / Share)** $\rightarrow$ **"Install App"** or **"Add to Home Screen"**.
-
----
-
-## ⚡ Local Setup & Deployment
-
-### **1. Clone the Repository**
-```bash
-git clone https://github.com/tyagigolu02/SkyForge_UI.git
-cd SkyForge_UI
-```
-
-### **2. Install Dependencies**
-```bash
-npm install
-```
-
-### **3. Run Development Server**
-```bash
-npm run dev
-```
-
-### **4. Build & Deploy to GitHub Pages**
-```bash
-npm run deploy
-```
-
----
-
-## 🗄️ Database & Compute Optimization
-
-To ensure zero data loss while respecting serverless PostgreSQL compute quotas, the backend utilizes an optimized **HikariCP** lifecycle (`minimum-idle=0`, `idle-timeout=30000`, `connection-timeout=30000`), allowing the database compute node to safely auto-suspend during inactivity and wake seamlessly on incoming requests.
-
----
-
-<div align="center">
-  <sub>Engineered with precision by <b>Deepanshu Tyagi</b> • Powered by SkyForge Telemetry</sub>
-</div>
+┌─────────────────────────┐       HTTPS / TLS 1.3       ┌──────────────────────────────┐
+│   SkyForge PWA Client   │ ◄─────────────────────────► │   Java 21 Spring Boot API    │
+│ (React + TS + Workbox)  │    JWT / OAuth 2.0 + FP     │  (Render • Rate-Limit/Auth)  │
+└─────────────────────────┘                             └──────────────┬───────────────┘
+                                                                       │
+                            ┌──────────────────────────────────────────┼──────────────────────────────────────────┐
+                            ▼                                          ▼                                          ▼
+             ┌──────────────────────────────┐           ┌──────────────────────────────┐           ┌──────────────────────────────┐
+             │     Upstash Redis Cache      │           │    Open-Meteo & AQI APIs     │           │   Neon Serverless Postgres   │
+             │  (Sub-ms Telemetry Hits)     │           │  (14d Forecast & 7d History) │           │  (HikariCP Zero-Idle Pool)   │
+             └──────────────────────────────┘           └──────────────────────────────┘           └──────────────────────────────┘
