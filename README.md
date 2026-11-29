@@ -40,13 +40,12 @@ Most weather apps simply fetch an API and render a card—**SkyForge** engineers
 
 ## ✨ Key Capabilities
 
-- **⚡ Sub-Millisecond Redis Caching:** Powered by **Upstash Redis**, slashing cold multi-second external meteorological API calls down to sub-millisecond cache hits.
-- **🌐 Deep Atmospheric Telemetry:** Real-time tracking of Temperature, "Feels Like" thermal index, Barometric Pressure ($\text{hPa}$), Humidity, Visibility, Dew Point, and Cloud Cover.
-- **🌬️ Air Quality & UV Diagnostics:** Comprehensive AQI telemetry ($\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{CO}$, $\text{NO}_2$, $\text{O}_3$, $\text{SO}_2$) paired with UV radiation indexing.
-- **📈 14-Day Forecast & 7-Day History:** Interactive hourly thermal/precipitation analytics alongside 14-day extended forecasting, 7-day historical weather snapshots, and live global city pins.
-- **🔐 Enterprise Security & Guest Rate-Limiting:** Stateless **JWT authentication** + **Google OAuth 2.0** over **TLS 1.3**, protected by a **3-search guest rate-limiter** with hardware fingerprint locking.
-- **🌍 Bilingual Experience (Hindi & English):** Seamless real-time switching between English and Hindi interfaces for wider accessibility.
-- **📱 Progressive Web App (PWA):** Offline service-worker caching, auto-updating builds, and native fullscreen installation on Android, iOS, Windows, and macOS.
+* **🌐 Deep Atmospheric Telemetry:** Real-time tracking of Temperature, "Feels Like" thermal index, Barometric Pressure ($\text{hPa}$), Humidity, Visibility, Dew Point, and Cloud Cover.
+* **🌬️ Air Quality & UV Diagnostics:** Comprehensive AQI breakdown ($\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{CO}$, $\text{NO}_2$, $\text{O}_3$, $\text{SO}_2$) paired with UV radiation exposure indexing.
+* **📈 Multi-Day & Hourly Analytics:** Interactive 24-hour thermal/precipitation charts alongside extended multi-day forecasting and historical weather snapshots.
+* **🌔 Astronomical & Wind Vectors:** Live Moon Phase illumination telemetry, Sunrise/Sunset windows, Wind Speed/Gusts ($\text{km/h}$), and directional compass vectors.
+* **⚠️ Severe Weather & Hazard Alerts:** Automated meteorological warnings and localized environmental news dispatches.
+* **📱 Progressive Web App (PWA):** Offline service-worker caching, auto-updating builds, and native fullscreen installation on Android, iOS, Windows, and macOS.
 
 ---
 
@@ -81,3 +80,21 @@ Most weather apps simply fetch an API and render a card—**SkyForge** engineers
              │     Upstash Redis Cache      │           │    Open-Meteo & AQI APIs     │           │   Neon Serverless Postgres   │
              │  (Sub-ms Telemetry Hits)     │           │  (14d Forecast & 7d History) │           │  (HikariCP Zero-Idle Pool)   │
              └──────────────────────────────┘           └──────────────────────────────┘           └──────────────────────────────┘
+
+
+---
+
+## 📱 Progressive Web App (PWA)
+
+SkyForge is fully installable as a standalone native app without browser chrome:
+1. Open **[SkyForge Live](https://tyagigolu02.github.io/SkyForge_UI/)** in Google Chrome, Edge, or Safari.
+2. **Desktop:** Click the **Install SkyForge** icon in the right side of the URL address bar.
+3. **Mobile (Android/iOS):** Tap **Browser Menu (`⋮` / Share)** $\rightarrow$ **"Install App"** or **"Add to Home Screen"**.
+
+---
+
+
+
+<div align="center">
+  <sub>Engineered with precision by <b>Deepanshu Tyagi</b> • Powered by SkyForge Telemetry</sub>
+</div>
